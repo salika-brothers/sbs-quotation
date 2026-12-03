@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12352b">
+<meta name="description" content="Kalkulator kos dan quotation SALIKA BROTHERS SOLUTION">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>SALIKA BROTHERS | Quotation</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17251f;background:#f3f6f4}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:720px;margin:auto;padding:16px}
+header{background:#12352b;color:white;padding:20px 18px;border-radius:18px;margin:8px 0 16px}
+h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d7e8df;font-size:13px}
+.card{background:white;border:1px solid #dce5df;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #102b1b0a}
+h2{font-size:17px;margin:0 0 14px}.muted{color:#68776f;font-size:12px}
+label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:10px;font:inherit;background:white;color:#17251f}
+textarea{min-height:65px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+button{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-weight:700;background:#176747;color:white;cursor:pointer}
+button.secondary{background:#e8efeb;color:#174331}button.danger{background:#fbe9e7;color:#922d22}
+button:active{transform:scale(.99)}
+.pill{display:inline-block;background:#e4f3ea;color:#176747;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:700}
+.result{background:#edf5ef;border-radius:13px;padding:14px}.big{font-size:28px;font-weight:800;color:#176747}
+.line{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:14px}
+hr{border:0;border-top:1px solid #e1e9e4;margin:14px 0}
+.hidden{display:none!important}.record{border:1px solid #e0e8e3;border-radius:12px;padding:12px;margin:9px 0}
+.record strong{display:block}.record small{color:#68776f}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+footer{text-align:center;color:#718078;font-size:11px;padding:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="pill">SISTEM COSTING & QUOTATION</div>
+  <h1>SALIKA BROTHERS SOLUTION</h1>
+  <p>Aircond · Elektrik · Maintenance | Boleh digunakan secara offline selepas dipasang</p>
+</header>
+
+<section class="card">
+<h2>01 · Maklumat projek</h2>
+<label>Nama pelanggan</label><input id="customer" placeholder="Nama pelanggan">
+<label>Alamat tapak projek</label><input id="address" placeholder="Alamat rumah / lokasi">
+<div class="grid">
+  <div><label>Tarikh quotation</label><input id="date" type="date"></div>
+  <div><label>Kategori kerja</label><select id="category"><option>Aircond</option><option>Elektrik</option><option>Maintenance</option></select></div>
+</div>
+<label>Penerangan kerja</label><textarea id="job" placeholder="Contoh: Pemasangan 2 unit aircond 1HP"></textarea>
+</section>
+
+<section class="card">
+<h2>02 · Pengiraan kos</h2>
+<div class="tabs"><button id="quickTab" class="secondary" type="button">Mod pantas</button><button id="detailTab" type="button">Mod terperinci</button></div>
+<div id="quickPanel">
+<label>Jumlah keseluruhan kos (RM)</label><input id="quickCost" type="number" min="0" step=".01" value="0">
+<p class="muted">Masukkan semua kos termasuk bahan, upah dan perjalanan.</p>
+</div>
+<div id="detailPanel">
+<label>Kos bahan dan peralatan (RM)</label><input id="materials" type="number" min="0" step=".01" value="0">
+<hr>
+<strong>Upah sendiri</strong>
+<label>Kaedah upah</label><select id="ownMode"><option value="daily">Harian</option><option value="project">Ikut projek</option></select>
+<div id="dailyFields" class="grid">
+<div><label>Kadar sehari (RM)</label><input id="ownRate" type="number" min="0" step=".01" value="150"></div>
+<div><label>Bilangan hari</label><input id="ownDays" type="number" min="0" step=".5" value="1"></div>
+</div>
+<div id="projectFields" class="hidden"><label>Upah sendiri ikut projek (RM)</label><input id="ownProject" type="number" min="0" step=".01" value="150"></div>
+<label>Upah pekerja / subcontractor (RM)</label><input id="worker" type="number" min="0" step=".01" value="0">
+<label>Minyak, tol dan perjalanan (RM)</label><input id="travel" type="number" min="0" step=".01" value="0">
+<label>Contingency / kos lain (RM)</label><input id="other" type="number" min="0" step=".01" value="0">
+</div>
+</section>
+
+<section class="card">
+<h2>03 · Margin & harga</h2>
+<div class="grid">
+<div><label>Margin keuntungan (%)</label><input id="margin" type="number" min="0" max="99" value="30"></div>
+<div><label>Pembundaran</label><select id="rounding"><option value="0">Harga tepat</option><option value="5">Ke atas RM5</option><option value="10">Ke atas RM10</option></select></div>
+</div>
+<p class="muted">Cadangan margin asal: Aircond 30%, Elektrik 35%, Maintenance 30%. Boleh ubah ikut projek.</p>
+<div class="result">
+<div class="line"><span>Jumlah kos projek</span><strong id="totalCost">RM 0.00</strong></div>
+<div class="line"><span>Margin keuntungan</span><strong id="marginLabel">30%</strong></div>
+<div class="line"><span>Keuntungan</span><strong id="profit">RM 0.00</strong></div>
+<hr>
+<div class="muted">HARGA CADANGAN QUOTATION</div>
+<div class="big" id="salePrice">RM 0.00</div>
+</div>
+<div class="actions" style="margin-top:12px">
+<button id="copyQuote" type="button" class="secondary">Salin quotation</button>
+<button id="saveQuote" type="button">Simpan rekod</button>
+</div>
+<p id="message" class="muted" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>04 · Rekod quotation tersimpan</h2>
+<p class="muted">Rekod disimpan dalam telefon ini sahaja. Tidak dipadam apabila aplikasi ditutup. Buat eksport berkala sebagai salinan keselamatan.</p>
+<div class="actions">
+<button id="exportCsv" class="secondary" type="button">Eksport CSV</button>
+<button id="exportJson" class="secondary" type="button">Backup JSON</button>
+</div>
+<div id="records"></div>
+</section>
+<footer>Versi 1.0 · Data disimpan secara setempat pada peranti ini</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ids = ['customer','address','date','category','job','quickCost','materials','ownMode','ownRate','ownDays','ownProject','worker','travel','other','margin','rounding'];
+let mode = 'detail';
+const money = n => 'RM ' + (Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num = id => Math.max(0,Number($(id).value)||0);
+const today = new Date(); $('date').value = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function setMode(m){mode=m;$('quickPanel').classList.toggle('hidden',m!=='quick');$('detailPanel').classList.toggle('hidden',m!=='detail');$('quickTab').classList.toggle('secondary',m!=='quick');$('detailTab').classList.toggle('secondary',m!=='detail');calculate();}
+$('quickTab').onclick=()=>setMode('quick');$('detailTab').onclick=()=>setMode('detail');
+$('ownMode').onchange=()=>{$('dailyFields').classList.toggle('hidden',$('ownMode').value!=='daily');$('projectFields').classList.toggle('hidden',$('ownMode').value!=='project');calculate();};
+$('category').onchange=()=>{$('margin').value=({'Aircond':30,'Elektrik':35,'Maintenance':30})[$('category').value];calculate();};
+function costs(){
+ if(mode==='quick') return num('quickCost');
+ const own=$('ownMode').value==='daily'?num('ownRate')*num('ownDays'):num('ownProject');
+ return num('materials')+own+num('worker')+num('travel')+num('other');
+}
+function calculate(){
+ const cost=costs(), margin=Math.min(99, num('margin')), raw=cost/(1-margin/100), unit=num('rounding');
+ const price=unit?Math.ceil((raw-1e-9)/unit)*unit:raw, profit=price-cost;
+ $('totalCost').textContent=money(cost);$('marginLabel').textContent=margin+'%';$('salePrice').textContent=money(price);$('profit').textContent=money(profit);
+ return {cost,margin,price,profit};
+}
+ids.forEach(id=>$(id).addEventListener('input',calculate));
+function quoteText(q){return `SALIKA BROTHERS SOLUTION\nQUOTATION\nPelanggan: ${$('customer').value}\nAlamat: ${$('address').value}\nTarikh: ${$('date').value}\nKategori: ${$('category').value}\nKerja: ${$('job').value}\nJumlah kos: ${money(q.cost)}\nMargin: ${q.margin}%\nHarga quotation: ${money(q.price)}\nKeuntungan: ${money(q.profit)}`;}
+$('copyQuote').onclick=async()=>{const q=calculate();try{await navigator.clipboard.writeText(quoteText(q));$('message').textContent='Quotation disalin.';}catch(e){$('message').textContent='Salinan automatik tidak tersedia pada pelayar ini. Gunakan Eksport CSV atau pilih teks quotation.';}};
+function getRecords(){try{return JSON.parse(localStorage.getItem('sbs_quotes')||'[]')}catch(e){return []}}
+function putRecords(a){localStorage.setItem('sbs_quotes',JSON.stringify(a));renderRecords();}
+$('saveQuote').onclick=()=>{
+ const q=calculate();
+ if(!$('customer').value.trim()||!$('job').value.trim()||q.cost<=0){$('message').textContent='Isi nama pelanggan, penerangan kerja dan kos lebih daripada RM0 dahulu.';return;}
+ const arr=getRecords(), date=$('date').value.replaceAll('-',''), id=`SBS-${date}-${String(arr.length+1).padStart(3,'0')}`;
+ arr.unshift({id,customer:$('customer').value,address:$('address').value,date:$('date').value,category:$('category').value,job:$('job').value,cost:q.cost,margin:q.margin,price:q.price,profit:q.profit});
+ putRecords(arr);$('message').textContent=`Rekod ${id} berjaya disimpan dalam telefon ini.`;
+};
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('exportJson').onclick=()=>download('salika-quotation-backup.json',JSON.stringify(getRecords(),null,2),'application/json');
+$('exportCsv').onclick=()=>{const a=getRecords(),cols=['id','customer','address','date','category','job','cost','margin','price','profit'];const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';download('salika-quotation-records.csv',[cols.join(','),...a.map(r=>cols.map(c=>esc(r[c])).join(','))].join('\n'),'text/csv;charset=utf-8;');};
+function renderRecords(){
+ const root=$('records'),arr=getRecords();root.innerHTML='';
+ if(!arr.length){root.innerHTML='<p class="muted">Belum ada rekod quotation.</p>';return;}
+ arr.forEach((r,i)=>{const d=document.createElement('div');d.className='record';const title=document.createElement('strong');title.textContent=r.id+' · '+r.customer;const small=document.createElement('small');small.textContent=`${r.category} · ${r.date} · ${r.job}`;const line=document.createElement('div');line.className='line';const s=document.createElement('span');s.textContent='Harga quotation';const b=document.createElement('b');b.textContent=money(r.price);line.append(s,b);const actions=document.createElement('div');actions.className='actions';const cp=document.createElement('button');cp.className='secondary';cp.textContent='Salin';cp.onclick=async()=>{try{await navigator.clipboard.writeText(`${r.id}\nPelanggan: ${r.customer}\nAlamat: ${r.address}\nKerja: ${r.job}\nHarga: ${money(r.price)}\nUntung: ${money(r.profit)}`);}catch(e){alert('Salinan tidak tersedia.');}};const del=document.createElement('button');del.className='danger';del.textContent='Padam';del.onclick=()=>{if(confirm('Padam rekod ini?')){const a=getRecords();a.splice(i,1);putRecords(a);}};actions.append(cp,del);d.append(title,small,line,actions);root.append(d);});
+}
+calculate();renderRecords();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
